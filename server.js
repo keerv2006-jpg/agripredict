@@ -1,4 +1,4 @@
-import express from 'express'; import bcrypt from 'bcryptjs'; import jwt from 'jsonwebtoken';
+﻿import express from 'express'; import bcrypt from 'bcryptjs'; import jwt from 'jsonwebtoken';
 import crypto from 'crypto'; import fs from 'fs'; import { DatabaseSync } from 'node:sqlite';
 import { load, train, predict } from './model.js';
 if (!process.env.JWT_SECRET && !fs.existsSync('.jwt-secret')) fs.writeFileSync('.jwt-secret', crypto.randomBytes(32).toString('hex'));
@@ -61,9 +61,10 @@ app.post('/api/chat', auth, async (q, r) => {
     const contents = q.body.messages.slice(-11).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: typeof m.content === 'string' ? [{ text: m.content }] : m.content.map(part) }));
     const a = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-3.5-flash'}:generateContent`, { method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: "You are the AgriPredict assistant. Answer any reasonable question, especially on Indian farming, in the user's language. Admit uncertainty. For crop photos, say when unclear and never invent pesticide doses." }] }, contents }) });
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: "You are the AgriPredict assistant. Answer any reasonable question, especially on Indian farming, and always reply in the same language and script as the latest message; if it is Kannada or Hindi typed in English letters, reply the same way. Admit uncertainty. For crop photos, say when unclear and never invent pesticide doses." }] }, contents }) });
     const d = await a.json(); if (!a.ok) throw new Error(a.status + ' ' + d.error?.message);
     r.json({ text: d.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || 'No answer came back. Try rewording the question.' });
   } catch (e) { console.error(e.message); r.status(502).json({ error: 'The AI service failed. See the terminal for the reason.' }); }
 });
 app.listen(3000, () => console.log('AgriPredict: http://localhost:3000'));
+
