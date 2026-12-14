@@ -1,0 +1,1 @@
+{"name":"agripredict","type":"module","scripts":{"start":"node --env-file-if-exists=.env server.js","test":"node test.js"},"dependencies":{"express":"4.21.2","bcryptjs":"2.4.3","jsonwebtoken":"9.0.2"},"engines":{"node":">=24"}}

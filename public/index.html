@@ -1,0 +1,76 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#14532d"><link rel="apple-touch-icon" href="/img/icon-192.png"><title>AgriPredict</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font:17px/1.65 Inter,"Segoe UI",system-ui,sans-serif;color:#10182b;background:#f9fbfa}
+a{text-decoration:none;color:inherit}nav{position:sticky;top:0;z-index:2;background:#fffffff2;box-shadow:0 1px 8px #0001;display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:14px 6%;font-weight:600}
+.logo{display:flex;gap:10px;align-items:center;font-size:28px;color:#08795a;margin-right:auto}.logo svg{width:50px}
+.btn,button{display:inline-block;border:1px solid #dce5e0;border-radius:12px;padding:12px 24px;font:600 16px inherit;font-family:inherit;background:#fff;cursor:pointer}
+.main{background:linear-gradient(100deg,#245c35,#0b9668);color:#fff;border:0}
+header{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;padding:50px 6%;background:linear-gradient(90deg,#fffd 35%,#fff5),url(hero.jpg) center/cover,linear-gradient(160deg,#eef6e6,#b9d59a)}
+h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1.05;margin:0;letter-spacing:-.03em}h1 span{display:block;color:#119a6b}
+.stats{display:inline-flex;gap:36px;background:#fffc;border-radius:18px;padding:18px 32px;margin-top:30px;text-align:center;flex-wrap:wrap}.stats b{display:block;font-size:32px;color:#119a6b}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:center}.readings div,.card{background:#fffd;border-radius:18px;padding:20px 24px;box-shadow:0 10px 30px #0b3d2414}.readings b{display:block;font-size:26px}
+section{padding:80px 6%;max-width:1300px;margin:auto}h2{text-align:center;font-size:clamp(2rem,4vw,3.2rem);margin:0 0 8px;line-height:1.2}.sub{text-align:center;color:#64748b;margin:0 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}.icon{display:grid;place-items:center;width:84px;height:84px;border-radius:18px;background:#e6f7f0;font-size:36px;position:relative}
+.steps{text-align:center}.steps .icon{margin:auto}.icon i{position:absolute;top:-12px;right:-12px;font:700 14px/1 sans-serif;font-style:normal;color:#fff;background:#119a6b;border-radius:12px;padding:10px}
+.panel{max-width:720px;margin:auto;background:#fff;border-radius:20px;padding:34px;box-shadow:0 14px 40px #0b3d2418}label{display:block;margin-bottom:12px;font-weight:600}
+[hidden]{display:none!important}input,textarea,select{width:100%;padding:14px;border:1px solid #e2e8f0;border-radius:12px;font:inherit}button{margin:6px 8px 0 0}.card{margin-top:14px;white-space:pre-wrap}
+footer{background:#030818;color:#94a3b8;padding:60px 6%}footer b{color:#fff;display:block}footer a{display:block}
+.login{max-width:420px;margin:auto}.login h2{text-align:left;margin-bottom:28px}.login input{margin-bottom:16px}.login input[type=checkbox]{width:auto;margin:0 6px 0 0}.login button{width:100%;margin:6px 0}.login .blue{background:#3b76f6;color:#fff;border:0}.login a{color:#2563eb}#swap{text-align:center}
+#bubble{position:fixed;right:20px;bottom:20px;width:62px;height:62px;border-radius:50%;background:#1769ff;color:#fff;border:0;font-size:26px;z-index:5;margin:0;padding:0}
+#ai{position:fixed;right:20px;bottom:94px;width:min(370px,calc(100vw - 40px));height:min(540px,calc(100vh - 130px));background:#fff;border-radius:18px;box-shadow:0 12px 40px #0004;z-index:5;display:flex;flex-direction:column;overflow:hidden}
+.top{background:linear-gradient(100deg,#1769ff,#0a3fa8);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}.top button{background:none;border:0;color:#fff;padding:4px;margin:0}
+#chat{flex:1;overflow-y:auto;padding:14px}.msg{background:#f0f2f7;border-radius:16px;padding:10px 14px;margin-bottom:10px;width:fit-content;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}.msg.me{background:#1769ff;color:#fff;margin-left:auto}
+.chip{border:1px solid #1769ff;color:#1769ff;border-radius:20px;padding:6px 12px;font-size:14px}
+.bar{display:flex;gap:8px;align-items:center;padding:10px;border-top:1px solid #e2e8f0}.bar label{margin:0;cursor:pointer;font-size:22px}.bar input{border:0;padding:8px}.bar button{background:#1769ff;color:#fff;border:0;margin:0;padding:10px 14px}#file{padding:0 14px}
+body{background:linear-gradient(160deg,#fff8e7,#eef9e4 55%,#e4f4ff) fixed}
+.logo img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #f2b632}
+header{background:linear-gradient(100deg,#062a1ff2,#0b4d35cc),url(img/soil.jpg) center/cover;color:#fff;align-items:center}header h1 span{color:#ffd45c}
+.art img{width:100%;max-height:480px;object-fit:cover;border-radius:28px;box-shadow:0 20px 50px #0007;animation:float 5s ease-in-out infinite}
+.readings{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));color:#10182b}.stats{color:#10182b}
+h2{color:#14532d}.card,.panel{border-top:5px solid #f2b632}.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px #14532d33}
+.pic{width:100%;height:200px;object-fit:cover;border-radius:14px}
+.banner{display:block;width:min(100%,736px);margin:0 auto 44px;border-radius:22px;box-shadow:0 18px 45px #0003}
+.main{background:linear-gradient(100deg,#f08a24,#e0a800);color:#1f1300}
+#account{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}.side{width:100%;max-height:640px;object-fit:cover;border-radius:28px;box-shadow:0 18px 45px #0003}
+section,header{animation:rise .6s ease both}
+@keyframes float{50%{transform:translateY(-14px)}}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header .btn:not(.main){color:#14532d}
+#chat{background:#efeae2}.msg{background:#fff;border-radius:4px 14px 14px 14px;box-shadow:0 1px 2px #0002;color:#10182b}.msg.me{background:#d9fdd3;color:#10182b;border-radius:14px 4px 14px 14px}
+.msg::after{content:attr(data-meta);display:block;text-align:right;font-size:11px;color:#667781;margin-top:4px}
+nav .btn{padding:6px 14px;font-size:14px;border-radius:8px}nav a.btn[href="#account"]{margin-left:auto}
+#profile{margin-left:auto;position:relative}#avatar{border-radius:50%;width:44px;height:44px;padding:0;margin:0}
+#menu{position:absolute;right:0;top:54px;width:230px;background:#fff;color:#10182b;border-radius:14px;box-shadow:0 12px 40px #0004;padding:14px;display:flex;flex-direction:column;gap:6px;max-height:75vh;overflow:auto}#menu b{overflow-wrap:anywhere}
+dialog{border:0;border-radius:14px;padding:22px;box-shadow:0 12px 40px #0006}dialog::backdrop{background:#0007}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{margin:0;padding:8px 0;color:#10182b}.cal .has{background:#f2b632}
+body.dark{background:#0b1410;color:#e8f3ec}.dark nav,.dark .panel,.dark .card,.dark #menu,.dark dialog,.dark #ai,.dark input,.dark textarea,.dark select,.dark .btn:not(.main),.dark button:not(.main):not(#bubble):not(#send),.dark .msg{background:#16241d;color:#e8f3ec;border-color:#2c4437}.dark h2,.dark h3{color:#8fe3ae}.dark .sub{color:#a9c2b3}.dark #chat{background:#0f1b15}.dark .msg.me{background:#14532d}.dark .cal .has{background:#f2b632!important;color:#1f1300!important}.dark header{color:#fff}
+</style>
+<nav><a class="logo" href="#home"><img src="img/logo.jpg" alt="AgriPredict logo"><b>AgriPredict</b></a>
+<a href="#home">Home</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#crop">Crops</a><a href="#ai">AI assistant</a><a class="btn" href="#account">Login</a><a class="btn main" href="#signup">Sign up</a></nav>
+<header id="home"><div><h1>Smart Farming for <span>Better Yields</span></h1><p>Get crop suggestions from your location, and ask our AI assistant about your plants.</p>
+<a class="btn main" href="#crop">Start now →</a> <a class="btn" href="#how">See how it works</a><br></div>
+<div class="art"><img src="img/robot.jpg" alt="Robot planning a farm with AI"></div><div class="readings" aria-live="polite"><div>Temperature now<b id="lt">…</b></div><div>Humidity now<b id="lh">…</b></div><div>Rain today<b id="lr">…</b></div><div>Updated<b id="lu">…</b><small id="ls">Allow location to see live weather. Source: Open-Meteo.</small></div></div></header>
+<section id="features"><h2>Everything You Need for Smart Farming</h2><p class="sub">Tools that work from any phone or computer.</p><div class="grid">
+<div class="card"><img class="pic" src="img/soil.jpg" alt=""><h3>Crop recommendation</h3>See the three crops that best match your soil and weather.</div>
+<div class="card"><img class="pic" src="img/robot.jpg" alt=""><h3>Location-based readings</h3>Fill temperature, humidity, rainfall and estimated pH in one tap.</div>
+<div class="card"><img class="pic" src="img/farmer.jpg" alt=""><h3>AI farm assistant</h3>Ask questions or share a plant photo.</div></div></section>
+<section id="how" class="steps"><h2>How AgriPredict Works</h2><p class="sub">Four simple steps</p><img class="banner" src="img/collage.jpg" alt="Collage of farming scenes"><div class="grid">
+<div><div class="icon">📄<i>01</i></div><h3>Get a soil report</h3>Optional, for a better match.</div><div><div class="icon">📍<i>02</i></div><h3>Share location</h3>Weather and pH are estimated.</div><div><div class="icon">🧠<i>03</i></div><h3>Model analysis</h3>Your values are compared with crop data.</div><div><div class="icon">✅<i>04</i></div><h3>Choose a crop</h3>Review the top matches.</div></div></section>
+<section id="account"><img class="side" src="img/farmer.jpg" alt="Painting of a farmer at harvest"><div class="login"><p>Please enter your details</p><h2 id="title">Welcome back</h2>
+<input id="email" type="email" placeholder="Email address" aria-label="Email address"><input id="password" type="password" placeholder="Password" aria-label="Password"><input id="confirm" type="password" placeholder="Confirm password" aria-label="Confirm password">
+<label><input id="remember" type="checkbox"> Remember for 30 days</label>
+<button class="blue" id="in" data-auth="login">Log in</button><button class="blue" id="up" data-auth="register">Sign up</button><div id="google"></div><button id="logout">Log out</button>
+<p id="status" role="status"></p><p id="swap"></p></div></section>
+<section id="crop"><div class="panel"><h2>Crop Prediction</h2><p class="sub" id="note">Log in, then tap the button. Your location supplies the readings.</p><label>Choose a crop<select id="crop-pick"><option value="">All crops</option><option>apple</option><option>banana</option><option>blackgram</option><option>chickpea</option><option>coconut</option><option>coffee</option><option>cotton</option><option>grapes</option><option>jute</option><option>kidneybeans</option><option>lentil</option><option>maize</option><option>mango</option><option>mothbeans</option><option>mungbean</option><option>muskmelon</option><option>orange</option><option>papaya</option><option>pigeonpeas</option><option>pomegranate</option><option>rice</option><option>watermelon</option></select></label><details><summary>Have a soil report? Add N, P, K (optional)</summary><div class="grid" id="fields"></div></details><button class="main" id="go">Check crops</button><button id="hist">Show history</button><div id="out" aria-live="polite"></div></div></section>
+<section id="me" hidden><div class="panel"><h2 id="me-title"></h2><div id="me-body"></div></div></section>
+<footer><div class="grid"><div><b>AgriPredict</b>AI-assisted farming for better decisions.</div><div><b>Solutions</b><a href="#crop">Crop prediction</a><a href="#ai">AI assistant</a></div><div><b>Explore</b><a href="#features">Features</a><a href="#how">How it works</a></div></div></footer>
+<button id="bubble" aria-label="Open chat">💬</button>
+<div id="ai" hidden><div class="top"><b>Chat with AgriPredict</b><button id="close" aria-label="Close chat">✕</button></div>
+<div id="chat" aria-live="polite"><div class="msg">Hello 👋 How can I help with your farm today?</div><button class="chip">Which crop suits this season?</button><button class="chip">How do I control pests?</button></div>
+<div class="bar"><label title="Attach plant photo">📎<input id="img" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><input id="q" placeholder="Enter your message..." aria-label="Message"><button id="send" aria-label="Send">➤</button></div><small id="file"></small></div>
+<script src="app.js"></script><script src="guide.js"></script><script src="account.js"></script></html>
+<script src="lang.js"></script>
+
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script>
+<style>#bubble{width:80px;height:80px;font-size:0;border:3px solid #f2b632;background:#fff url(img/chatbot.png) center/cover!important;box-shadow:0 6px 18px #0005}#ai{bottom:112px;height:min(540px,calc(100vh - 150px))}</style>
